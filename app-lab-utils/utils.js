@@ -119,8 +119,8 @@ function setImageURL(id, url) {
 function setPosition(id, x, y, width, height) {
   try {
     if (!id) throw new Error("id is missing");
-    if (!x) throw new Error("x is missing");
-    if (!y) throw new Error("y is missing");
+    if (x === undefined || x === null) throw new Error("x is missing");
+    if (y === undefined || y === null) throw new Error("y is missing");
     const element = document.getElementById(id);
     if (!element) throw new Error("invalid id - " + id);
 
